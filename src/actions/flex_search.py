@@ -34,9 +34,7 @@ from ..dnsdb_consts import (
 
 class FlexSearchParams(Params):
     query: str = Param(description="Flex search query")
-    type: str = Param(
-        description="DNS record type", value_list=DNSDB_FLEX_TYPE_VALUE_LIST
-    )
+    type: str = Param(description="DNS record type", value_list=DNSDB_FLEX_TYPE_VALUE_LIST)
     search_type: str = Param(
         description="Search syntax type", value_list=DNSDB_FLEX_SEARCH_TYPE_VALUE_LIST
     )
@@ -61,9 +59,7 @@ class FlexSearchOutput(PermissiveActionOutput):
         cef_types=["ip", "dnsdb ipv6", "domain"], example_values=["66.160.140.81"]
     )
     count: int | None = None
-    rrname: str | None = OutputField(
-        cef_types=["domain"], example_values=["farsightsecurity.com"]
-    )
+    rrname: str | None = OutputField(cef_types=["domain"], example_values=["farsightsecurity.com"])
     rrtype: str | None = OutputField(cef_types=["dnsdb rrtype"], example_values=["A"])
     bailiwick: str | None = OutputField(
         cef_types=["domain"], example_values=["farsightsecurity.com."]
@@ -79,9 +75,7 @@ class FlexSearchSummary(ActionOutput):
     total_items: int | None = None
 
 
-def flex_search(
-    params: FlexSearchParams, soar: SOARClient, asset: Asset
-) -> list[FlexSearchOutput]:
+def flex_search(params: FlexSearchParams, soar: SOARClient, asset: Asset) -> list[FlexSearchOutput]:
     validate_value_list(params.type, DNSDB_FLEX_TYPE_VALUE_LIST, "type", required=True)
     validate_value_list(
         params.search_type,
@@ -91,13 +85,11 @@ def flex_search(
     )
     limit = validate_integer(params.limit, "limit", default=10000)
 
-    time_first_before, time_first_after, time_last_before, time_last_after = (
-        validate_time_params(
-            params.time_first_before,
-            params.time_first_after,
-            params.time_last_before,
-            params.time_last_after,
-        )
+    time_first_before, time_first_after, time_last_before, time_last_after = validate_time_params(
+        params.time_first_before,
+        params.time_first_after,
+        params.time_last_before,
+        params.time_last_after,
     )
 
     client = get_client(asset)

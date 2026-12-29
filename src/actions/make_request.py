@@ -74,8 +74,7 @@ def http_action(params: DnsdbMakeRequestParams, asset: Asset) -> MakeRequestOutp
         else:
             if not isinstance(parsed, dict):
                 raise ActionFailure(
-                    "The 'query_parameters' parameter must be a JSON object "
-                    "or a raw query string"
+                    "The 'query_parameters' parameter must be a JSON object or a raw query string"
                 )
             query_params = parsed
 
@@ -101,6 +100,4 @@ def http_action(params: DnsdbMakeRequestParams, asset: Asset) -> MakeRequestOutp
     except httpx.HTTPError as error:
         raise ActionFailure(f"Request failed: {error}") from None
 
-    return MakeRequestOutput(
-        status_code=response.status_code, response_body=response.text
-    )
+    return MakeRequestOutput(status_code=response.status_code, response_body=response.text)

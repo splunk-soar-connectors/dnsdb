@@ -35,9 +35,7 @@ from ..dnsdb_consts import (
 
 
 class RdataIpLookupParams(Params):
-    ip: str = Param(
-        description="IP to resolve", primary=True, cef_types=["ip", "dnsdb ipv6"]
-    )
+    ip: str = Param(description="IP to resolve", primary=True, cef_types=["ip", "dnsdb ipv6"])
     network_prefix: float | None = Param(description="Network prefix")
     time_first_after: str | None = Param(
         description="Record first seen after (epoch, relative seconds e.g. -31536000, or UTC timestamp e.g. 2021-01-05T12:06:02Z)"
@@ -59,9 +57,7 @@ class RdataIpLookupOutput(PermissiveActionOutput):
         cef_types=["ip", "dnsdb ipv6"], example_values=["192.0.2.1"]
     )
     count: int | None = OutputField(example_values=[100])
-    rrname: str | None = OutputField(
-        cef_types=["domain"], example_values=["ns1.uceb.org."]
-    )
+    rrname: str | None = OutputField(cef_types=["domain"], example_values=["ns1.uceb.org."])
     rrtype: str | None = OutputField(cef_types=["dnsdb rrtype"], example_values=["A"])
     time_last: int | None = OutputField(example_values=[1566085287])
     time_first: int | None = OutputField(example_values=[1566085287])
@@ -88,19 +84,15 @@ def lookup_rdata_ip(
             raise ActionFailure(DNSDB_NETWORK_PREFIX_NEEDS_SINGLE_IP)
         max_prefix = 32 if is_ipv4(params.ip) else 128
         if not (0 <= network_prefix <= max_prefix):
-            raise ActionFailure(
-                DNSDB_INVALID_NETWORK_PREFIX.format(prefix=network_prefix)
-            )
+            raise ActionFailure(DNSDB_INVALID_NETWORK_PREFIX.format(prefix=network_prefix))
 
     ip = f"{params.ip},{network_prefix}" if network_prefix is not None else params.ip
 
-    time_first_before, time_first_after, time_last_before, time_last_after = (
-        validate_time_params(
-            params.time_first_before,
-            params.time_first_after,
-            params.time_last_before,
-            params.time_last_after,
-        )
+    time_first_before, time_first_after, time_last_before, time_last_after = validate_time_params(
+        params.time_first_before,
+        params.time_first_after,
+        params.time_last_before,
+        params.time_last_after,
     )
 
     try:

@@ -65,14 +65,10 @@ class RdataRawLookupParams(Params):
 class RdataRawLookupOutput(PermissiveActionOutput):
     rdata: list[str] | None = OutputField(
         cef_types=["ip", "dnsdb ipv6"],
-        example_values=[
-            "fsi.io. hostmaster.fsi.io. 2014052828 7200 3600 25920000 3600"
-        ],
+        example_values=["fsi.io. hostmaster.fsi.io. 2014052828 7200 3600 25920000 3600"],
     )
     count: int | None = OutputField(example_values=[100])
-    rrname: str | None = OutputField(
-        cef_types=["domain"], example_values=["dnstap.info"]
-    )
+    rrname: str | None = OutputField(cef_types=["domain"], example_values=["dnstap.info"])
     rrtype: str | None = OutputField(cef_types=["dnsdb rrtype"], example_values=["A"])
     time_last: int | None = OutputField(example_values=[1566085287])
     time_first: int | None = OutputField(example_values=[1566085287])
@@ -90,13 +86,11 @@ def lookup_rdata_raw(
     limit = validate_integer(params.limit, "limit", default=200)
     validate_value_list(params.type, DNSDB_LOOKUP_TYPE_VALUE_LIST, "type")
 
-    time_first_before, time_first_after, time_last_before, time_last_after = (
-        validate_time_params(
-            params.time_first_before,
-            params.time_first_after,
-            params.time_last_before,
-            params.time_last_after,
-        )
+    time_first_before, time_first_after, time_last_before, time_last_after = validate_time_params(
+        params.time_first_before,
+        params.time_first_after,
+        params.time_last_before,
+        params.time_last_after,
     )
 
     try:

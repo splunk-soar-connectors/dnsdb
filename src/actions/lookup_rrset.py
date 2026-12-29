@@ -52,9 +52,7 @@ _MX_FIELDS = ("rdata_preference", "rdata_mail_exchange")
 
 
 class RrsetLookupParams(Params):
-    owner_name: str = Param(
-        description="Domain to resolve", primary=True, cef_types=["domain"]
-    )
+    owner_name: str = Param(description="Domain to resolve", primary=True, cef_types=["domain"])
     type: str | None = Param(
         description="DNS record type",
         value_list=DNSDB_LOOKUP_TYPE_VALUE_LIST,
@@ -79,9 +77,7 @@ class RrsetLookupParams(Params):
 class RdataOutput(ActionOutput):
     """Nested SOA/MX fields, declared only to document the manifest paths."""
 
-    rdata_origin: str | None = OutputField(
-        cef_types=["host name"], example_values=["fsi.io."]
-    )
+    rdata_origin: str | None = OutputField(cef_types=["host name"], example_values=["fsi.io."])
     rdata_mail_addr: str | None = OutputField(
         cef_types=["email"], example_values=["hostmaster.fsi.io"]
     )
@@ -98,9 +94,7 @@ class RdataOutput(ActionOutput):
 
 class RrsetLookupOutput(PermissiveActionOutput):
     count: int | None = None
-    rrname: str | None = OutputField(
-        cef_types=["domain"], example_values=["farsightsecurity.com"]
-    )
+    rrname: str | None = OutputField(cef_types=["domain"], example_values=["farsightsecurity.com"])
     rrtype: str | None = OutputField(cef_types=["dnsdb rrtype"], example_values=["A"])
     bailiwick: str | None = OutputField(
         cef_types=["domain"], example_values=["farsightsecurity.com."]
@@ -124,9 +118,7 @@ class RrsetLookupOutput(PermissiveActionOutput):
             contains=["ip", "dnsdb ipv6", "domain"],
             example_values=["66.160.140.81"],
         )
-        yield from RdataOutput._to_json_schema(
-            f"{parent_datapath}.rdata.*", column_order_counter
-        )
+        yield from RdataOutput._to_json_schema(f"{parent_datapath}.rdata.*", column_order_counter)
 
 
 class RrsetLookupSummary(ActionOutput):
@@ -156,13 +148,11 @@ def lookup_rrset(
 
     record_type = params.type or "ANY"
 
-    time_first_before, time_first_after, time_last_before, time_last_after = (
-        validate_time_params(
-            params.time_first_before,
-            params.time_first_after,
-            params.time_last_before,
-            params.time_last_after,
-        )
+    time_first_before, time_first_after, time_last_before, time_last_after = validate_time_params(
+        params.time_first_before,
+        params.time_first_after,
+        params.time_last_before,
+        params.time_last_after,
     )
 
     try:
@@ -180,9 +170,7 @@ def lookup_rrset(
             )
         )
     except UnicodeError as error:
-        raise ActionFailure(
-            DNSDB_INVALID_BAILIWICK.format(bailiwick=params.bailiwick)
-        ) from error
+        raise ActionFailure(DNSDB_INVALID_BAILIWICK.format(bailiwick=params.bailiwick)) from error
     except Exception as error:
         known = map_known_dnsdb_error(error)
         if known is not None:

@@ -32,27 +32,19 @@ def _rdata_lookup_view(context: ViewContext, kind: str, outputs: list) -> dict:
     return {"container_id": context.container, "results": [result]}
 
 
-def display_rdata_name_lookup(
-    context: ViewContext, outputs: list[RdataNameLookupOutput]
-) -> dict:
+def display_rdata_name_lookup(context: ViewContext, outputs: list[RdataNameLookupOutput]) -> dict:
     return _rdata_lookup_view(context, "rdata_name", outputs)
 
 
-def display_rdata_ip_lookup(
-    context: ViewContext, outputs: list[RdataIpLookupOutput]
-) -> dict:
+def display_rdata_ip_lookup(context: ViewContext, outputs: list[RdataIpLookupOutput]) -> dict:
     return _rdata_lookup_view(context, "rdata_ip", outputs)
 
 
-def display_rdata_raw_lookup(
-    context: ViewContext, outputs: list[RdataRawLookupOutput]
-) -> dict:
+def display_rdata_raw_lookup(context: ViewContext, outputs: list[RdataRawLookupOutput]) -> dict:
     return _rdata_lookup_view(context, "rdata_raw", outputs)
 
 
-def display_rrset_lookup(
-    context: ViewContext, outputs: list[RrsetLookupOutput]
-) -> dict:
+def display_rrset_lookup(context: ViewContext, outputs: list[RrsetLookupOutput]) -> dict:
     rows = _rows(outputs)
     groups: dict[str, list] = {}
     for row in rows:
@@ -77,9 +69,7 @@ def display_flex_search(context: ViewContext, outputs: list[FlexSearchOutput]) -
     rows = _rows(outputs)
     groups: dict[str, dict] = {}
     for row in rows:
-        group = groups.setdefault(
-            row.get("rrtype") or "UNKNOWN", {"rows": [], "is_rdata": False}
-        )
+        group = groups.setdefault(row.get("rrtype") or "UNKNOWN", {"rows": [], "is_rdata": False})
         group["rows"].append(row)
         if row.get("rdata") or row.get("raw_rdata"):
             group["is_rdata"] = True

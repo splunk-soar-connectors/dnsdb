@@ -93,9 +93,7 @@ def validate_value_list(
 ) -> None:
     """Optional values may be empty; required ones must be in the allowed list."""
     if (required or value) and value not in allowed:
-        raise ActionFailure(
-            DNSDB_VALUE_LIST_VALIDATION_MESSAGE.format(value_list=allowed, key=key)
-        )
+        raise ActionFailure(DNSDB_VALUE_LIST_VALIDATION_MESSAGE.format(value_list=allowed, key=key))
 
 
 def is_ipv4(value: str) -> bool:

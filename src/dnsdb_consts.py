@@ -59,12 +59,8 @@ DNSDB_FLEX_SEARCH_TYPE_VALUE_LIST = ["regex", "glob"]
 DNSDB_TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 DNSDB_ACCESS_DENIED_MESSAGE = "The API key is invalid"
-DNSDB_QUOTA_EXCEEDED_MESSAGE = (
-    "The license count usage for the given period has been exceeded."
-)
-DNSDB_TEST_CONNECTIVITY_MESSAGE = (
-    "Running a rate-limit query to check API key with DNSDB"
-)
+DNSDB_QUOTA_EXCEEDED_MESSAGE = "The license count usage for the given period has been exceeded."
+DNSDB_TEST_CONNECTIVITY_MESSAGE = "Running a rate-limit query to check API key with DNSDB"
 DNSDB_TEST_CONNECTIVITY_FAIL = "Connectivity test failed"
 DNSDB_DATA_NOT_AVAILABLE_MESSAGE = "Data not available"
 DNSDB_INVALID_TIME_FORMAT = "Invalid time format : {time}"
@@ -77,9 +73,7 @@ DNSDB_NETWORK_PREFIX_NEEDS_SINGLE_IP = (
 DNSDB_INVALID_BAILIWICK = "Invalid bailiwick : {bailiwick}"
 DNSDB_INVALID_DOMAIN = "Parameter '{key}' failed validation"
 DNSDB_INVALID_HEX_RDATA = "raw_rdata must be an even-length hexadecimal string"
-DNSDB_VALID_INTEGER_MESSAGE = (
-    "Please provide a valid integer value in the '{key}' action parameter"
-)
+DNSDB_VALID_INTEGER_MESSAGE = "Please provide a valid integer value in the '{key}' action parameter"
 DNSDB_NON_NEGATIVE_INTEGER_MESSAGE = (
     "Please provide a valid non-negative integer value in the '{key}' action parameter"
 )
@@ -88,5 +82,7 @@ DNSDB_VALUE_LIST_VALIDATION_MESSAGE = (
 )
 
 DNSDB_ERROR_CODE_MESSAGE = "Error code unavailable"
-DNSDB_ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+DNSDB_ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 DNSDB_PARSE_ERROR_MESSAGE = "Unable to parse the error message. Please check the asset configuration and|or action parameters"
