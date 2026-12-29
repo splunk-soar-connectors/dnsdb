@@ -13,13 +13,6 @@
 
 from soar_sdk.app import App
 
-from .check_rate_limit import check_rate_limit
-from .flex_search import FlexSearchSummary, flex_search
-from .lookup_rdata_ip import RdataIpLookupSummary, lookup_rdata_ip
-from .lookup_rdata_name import RdataNameLookupSummary, lookup_rdata_name
-from .lookup_rdata_raw import RdataRawLookupSummary, lookup_rdata_raw
-from .lookup_rrset import RrsetLookupSummary, lookup_rrset
-from .make_request import http_action
 from ..views import (
     display_flex_search,
     display_rdata_ip_lookup,
@@ -27,6 +20,13 @@ from ..views import (
     display_rdata_raw_lookup,
     display_rrset_lookup,
 )
+from .check_rate_limit import check_rate_limit
+from .flex_search import FlexSearchSummary, flex_search
+from .lookup_rdata_ip import RdataIpLookupSummary, lookup_rdata_ip
+from .lookup_rdata_name import RdataNameLookupSummary, lookup_rdata_name
+from .lookup_rdata_raw import RdataRawLookupSummary, lookup_rdata_raw
+from .lookup_rrset import RrsetLookupSummary, lookup_rrset
+from .make_request import http_action
 
 LOOKUP_VIEW_TEMPLATE = "dnsdb_lookup_info.html"
 

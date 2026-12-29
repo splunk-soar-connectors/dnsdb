@@ -17,6 +17,12 @@ from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params
 
 from ..asset import Asset
+from ..dnsdb_consts import (
+    DNSDB_DATA_NOT_AVAILABLE_MESSAGE,
+    DNSDB_INVALID_IP,
+    DNSDB_INVALID_NETWORK_PREFIX,
+    DNSDB_NETWORK_PREFIX_NEEDS_SINGLE_IP,
+)
 from ..helpers import (
     format_unknown_error,
     get_client,
@@ -25,12 +31,6 @@ from ..helpers import (
     map_known_dnsdb_error,
     validate_integer,
     validate_time_params,
-)
-from ..dnsdb_consts import (
-    DNSDB_DATA_NOT_AVAILABLE_MESSAGE,
-    DNSDB_INVALID_IP,
-    DNSDB_INVALID_NETWORK_PREFIX,
-    DNSDB_NETWORK_PREFIX_NEEDS_SINGLE_IP,
 )
 
 

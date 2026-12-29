@@ -19,6 +19,11 @@ from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params
 
 from ..asset import Asset
+from ..dnsdb_consts import (
+    DNSDB_DATA_NOT_AVAILABLE_MESSAGE,
+    DNSDB_INVALID_HEX_RDATA,
+    DNSDB_LOOKUP_TYPE_VALUE_LIST,
+)
 from ..helpers import (
     format_unknown_error,
     get_client,
@@ -26,11 +31,6 @@ from ..helpers import (
     validate_integer,
     validate_time_params,
     validate_value_list,
-)
-from ..dnsdb_consts import (
-    DNSDB_DATA_NOT_AVAILABLE_MESSAGE,
-    DNSDB_INVALID_HEX_RDATA,
-    DNSDB_LOOKUP_TYPE_VALUE_LIST,
 )
 
 _HEX_RE = re.compile(r"[0-9A-Fa-f]+")
